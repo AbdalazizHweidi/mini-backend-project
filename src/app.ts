@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { errorHandler } from "./middleware/errorHandler";
 import guestRoutes from "./routes/guests/guest.routes";
+import employeeRoutes from "./routes/employees/employee.routes";
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 app.use("/api/guests", guestRoutes);
+app.use("/api/employees", employeeRoutes);
 app.use(errorHandler);
 
 export default app;
