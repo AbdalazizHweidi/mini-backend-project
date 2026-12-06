@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import { errorHandler } from "./middleware/errorHandler";
 import guestRoutes from "./routes/guests/guest.routes";
 import employeeRoutes from "./routes/employees/employee.routes";
+import authRoutes from "./routes/auth/auth.routes";
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get("/api/health", (_req, res) => {
 });
 app.use("/api/guests", guestRoutes);
 app.use("/api/employees", employeeRoutes);
+app.use("/api/auth", authRoutes);
 app.use(errorHandler);
 
 export default app;
