@@ -1,4 +1,6 @@
 import { Router } from "express";
+import { authenticate } from "../../middleware/authenticate";
+import { authorize } from "../../middleware/authorize";
 import { validate } from "../../middleware/validate";
 import * as employeeController from "./employee.controller";
 import {
@@ -8,14 +10,22 @@ import {
 
 const router = Router();
 
-router.get("/", employeeController.getAll);
-router.get("/:id", employeeController.getOne);
-router.post("/", validate(createEmployeeSchema), employeeController.create);
+router.use(authenticate);
+
+router.get("/", authorize("Admin", "Manager"), employeeController.getAll);
+router.get("/:id", authorize("Admin", "Manager"), employeeController.getOne);
+router.post(
+  "/",
+  authorize("Admin"),
+  validate(createEmployeeSchema),
+  employeeController.create,
+);
 router.patch(
   "/:id",
+  authorize("Admin"),
   validate(updateEmployeeSchema),
   employeeController.update,
 );
-router.delete("/:id", employeeController.remove);
+router.delete("/:id", authorize("Admin"), employeeController.remove);
 
 export default router;
