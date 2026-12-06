@@ -13,9 +13,9 @@ export const env = {
   db: {
     host: required("DB_HOST"),
     port: Number(required("DB_PORT")),
-    user: required("DB_USER"),
-    password: required("DB_PASSWORD"),
-    database: required("DB_NAME"),
+    user: required("POSTGRES_USER"),
+    password: required("POSTGRES_PASSWORD"),
+    database: required("POSTGRES_DB"),
   },
   jwtSecret: required("JWT_SECRET"),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "1d",
