@@ -57,7 +57,7 @@ export async function deleteEmployee(id: number) {
     if (isPgError(err, "23503")) {
       throw new HttpError(
         409,
-        "Cannot delete an employee who has reservations",
+        "Cannot delete an employee who has reservations or a user account",
       );
     }
     throw err;
