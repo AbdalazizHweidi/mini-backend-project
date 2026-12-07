@@ -1,15 +1,12 @@
-// Load environment variables from the root .env file.
-import "dotenv/config";
 
 // Import the configured Express application.
 import app from "./app";
 
-// Import the PostgreSQL connection pool.
-import { pool } from "./config/datbase";
+// Import centralized environment configuration.
+import { env } from "./config/env";
 
-// Get the Express port from .env.
-// Use 3000 if PORT is not provided.
-const PORT = Number(process.env.PORT) || 3000;
+// Import the PostgreSQL connection pool.
+import { pool } from "./config/database";
 
 // Function responsible for starting the backend.
 async function startServer() {
@@ -21,8 +18,10 @@ async function startServer() {
     console.log("Database time:", result.rows[0].now);
 
     // Start the Express server.
-    app.listen(PORT, () => {
-      console.log(`Hotel Management API running on port ${PORT}`);
+    app.listen(env.port, () => {
+      console.log(
+        `Hotel Management API running on port ${env.port}`
+      );
     });
 
   } catch (error) {
@@ -30,7 +29,11 @@ async function startServer() {
     console.error("Failed to start the server:", error);
 
     // Close database connections.
-    await pool.end();
+    try {
+      await pool.end();
+    } catch (closeError) {
+      console.error("Failed to close database pool:", closeError);
+    }
 
     // Mark the process as failed.
     process.exitCode = 1;

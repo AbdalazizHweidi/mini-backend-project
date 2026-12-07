@@ -1,5 +1,5 @@
 
-import { pool } from "../../config/datbase";
+import { pool } from "../../config/database";
 
 // Get all payments
 export const getAllPayments = async () => {
