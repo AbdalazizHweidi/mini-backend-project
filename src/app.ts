@@ -1,5 +1,6 @@
 
 import express from "express";
+import reservationRoutes from "./routes/reservations/reservation.routes";
 import { errorHandler } from "./middleware/errorHandler";
 
 const app = express();
@@ -12,6 +13,9 @@ app.get("/health", (req, res) => {
     message: "Hotel Management API is running",
   });
 });
+
+// API routes
+app.use("/api/reservations", reservationRoutes);
 
 // Error handler must be registered after routes
 app.use(errorHandler);
