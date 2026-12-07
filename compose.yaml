@@ -1,0 +1,46 @@
+
+# Define the services (containers) for our project.
+services:
+
+  # PostgreSQL database service.
+  postgres:
+
+    # Use PostgreSQL version 17 with a lightweight Alpine Linux image.
+    image: postgres:17-alpine
+
+    # Restart the container automatically unless we manually stop it.
+    restart: unless-stopped
+
+    # Database initialization settings.
+    environment:
+
+      # PostgreSQL username.
+      # If POSTGRES_USER is not provided, use hotel_admin as default value.
+      POSTGRES_USER: ${POSTGRES_USER:-hotel_admin}
+
+      # PostgreSQL password.
+      # :? Docker Compose will show an error if this variable is missing or empty.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+      # Initial database name.
+      # If POSTGRES_DB is not provided, use hotel_management.
+      POSTGRES_DB: ${POSTGRES_DB:-hotel_management}
+
+    # Connect the computer's port to the container's PostgreSQL port. "COMPUTER_PORT:CONTAINER_PORT"
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+
+    # Keep database data persistent, even if the container is recreated.
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+    # Check whether PostgreSQL is ready to accept connections.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+# Declare the Docker volume used by PostgreSQL.
+volumes:
+  postgres-data:
