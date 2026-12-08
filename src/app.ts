@@ -11,6 +11,8 @@ import reservationRoutes from "./routes/reservations/reservation.routes";
 import guestRoutes from "./routes/guests/guest.routes";
 import employeeRoutes from "./routes/employees/employee.routes";
 import authRoutes from "./routes/auth/auth.routes";
+import { roomRouter } from "./routes/rooms/room.routes";
+import { roomTypeRouter } from "./routes/room-types/roomType.routes";
 
 const app = express();
 
@@ -49,6 +51,8 @@ app.use("/api/reservations", reservationRoutes);
 app.use("/api/guests", guestRoutes);
 app.use("/api/employees", employeeRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/rooms", roomRouter);
+app.use("/api/room-types", roomTypeRouter);
 
 // =========================================
 // Error Handling
