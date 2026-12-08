@@ -8,7 +8,7 @@ import {
   addReservation,
   editReservation,
   removeReservation,
-   checkInGuest,
+  checkInGuest,
   checkOutGuest,
 } from "./reservation.service";
 
@@ -49,7 +49,7 @@ export const getReservation: RequestHandler = async (req, res) => {
   });
 };
 
-// POST /api/reservations
+// POST /api/reservations //create reservations
 export const createReservationController: RequestHandler = async (req, res) => {
   // The authentication middleware must set this value.
   const employeeId = res.locals.user?.employeeId;

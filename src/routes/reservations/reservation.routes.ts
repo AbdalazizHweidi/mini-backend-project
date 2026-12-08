@@ -16,7 +16,7 @@ const router = Router();
 // GET /api/reservations
 router.get("/", getReservations);
 
-// POST /api/reservations
+// POST /api/reservations / for create a new one
 router.post("/", createReservationController);
 
 // PATCH /api/reservations/:id
