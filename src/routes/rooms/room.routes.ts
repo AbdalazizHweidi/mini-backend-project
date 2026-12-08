@@ -3,14 +3,16 @@ import type { ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
 import * as controller from "./room.controller";
 import { HttpError } from "../../errors/httpError";
+import { authenticate } from "../../middleware/authenticate";
+import { authorize } from "../../middleware/authorize";
 
 export const roomRouter = Router();
 roomRouter.get("/", controller.list);
 roomRouter.get("/available", controller.available);
 roomRouter.get("/:id", controller.find);
-roomRouter.post("/", controller.create);
-roomRouter.patch("/:id", controller.update);
-roomRouter.delete("/:id", controller.remove);
+roomRouter.post("/", authenticate, authorize("Admin"), controller.create);
+roomRouter.patch("/:id", authenticate, authorize("Admin"), controller.update);
+roomRouter.delete("/:id", authenticate, authorize("Admin"), controller.remove);
 
 const handleError: ErrorRequestHandler = (error, _req, _res, next) => {
   if (error instanceof ZodError) {
