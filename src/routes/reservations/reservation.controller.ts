@@ -52,7 +52,7 @@ export const getReservation: RequestHandler = async (req, res) => {
 // POST /api/reservations //create reservations
 export const createReservationController: RequestHandler = async (req, res) => {
   // The authentication middleware must set this value.
-  const employeeId = res.locals.user?.employeeId;
+const employeeId = req.user?.employeeId;
 
   if (!employeeId) {
     throw new HttpError(401, "Authentication required");

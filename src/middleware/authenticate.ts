@@ -2,6 +2,7 @@ import type { Request, Response, NextFunction } from "express";
 import { HttpError } from "../errors/httpError";
 import { verifyToken, type TokenPayload } from "../utils/jwt";
 
+
 declare global {
   namespace Express {
     interface Request {

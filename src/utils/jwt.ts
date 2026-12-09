@@ -3,6 +3,7 @@ import { env } from "../config/env";
 
 export interface TokenPayload {
   userId: number;
+  employeeId: number;
   role: string;
 }
 
@@ -17,5 +18,6 @@ export function verifyToken(token: string): TokenPayload {
   if (typeof decoded === "string") {
     throw new Error("Invalid token payload");
   }
-  return { userId: decoded.userId, role: decoded.role };
+  return { userId: decoded.userId, employeeId: decoded.employeeId,
+ role: decoded.role };
 }

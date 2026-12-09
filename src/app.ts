@@ -16,17 +16,13 @@ import { roomTypeRouter } from "./routes/room-types/roomType.routes";
 
 const app = express();
 
-// =========================================
 // Global Middleware
-// =========================================
 
 app.use(cors());
 app.use(express.json());
 app.use(cookieParser());
 
-// =========================================
 // Health Check
-// =========================================
 
 // Original health endpoint
 app.get("/health", (_req, res) => {
@@ -43,9 +39,7 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-// =========================================
 // API Routes
-// =========================================
 
 app.use("/api/reservations", reservationRoutes);
 app.use("/api/guests", guestRoutes);
@@ -54,10 +48,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/rooms", roomRouter);
 app.use("/api/room-types", roomTypeRouter);
 
-// =========================================
 // Error Handling
 // Must be registered after all routes
-// =========================================
 
 app.use(errorHandler);
 

@@ -28,6 +28,7 @@ export async function register(input: RegisterInput) {
 
 export async function login(input: LoginInput) {
   const user = await authRepository.findByEmail(input.email);
+
   const passwordMatches = user
     ? await comparePassword(input.password, user.password_hash)
     : false;
@@ -36,10 +37,17 @@ export async function login(input: LoginInput) {
     throw new HttpError(401, "Invalid email or password");
   }
 
-  const token = signToken({ userId: user.user_id, role: user.role });
+  const token = signToken({
+    userId: user.user_id,
+    employeeId: user.employee_id,
+    role: user.role,
+  });
+
   const { password_hash: _passwordHash, ...safeUser } = user;
+
   return { token, user: safeUser };
 }
+
 
 export async function getMe(userId: number) {
   const user = await authRepository.findById(userId);

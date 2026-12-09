@@ -1,5 +1,6 @@
 
 import { Router } from "express";
+import { authenticate } from "../../middleware/authenticate";
 
 import {
   getReservations,
@@ -17,7 +18,7 @@ const router = Router();
 router.get("/", getReservations);
 
 // POST /api/reservations / for create a new one
-router.post("/", createReservationController);
+router.post("/", authenticate, createReservationController);
 
 // PATCH /api/reservations/:id
 router.patch("/:id", updateReservationController);
